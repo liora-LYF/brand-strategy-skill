@@ -1,6 +1,6 @@
 ---
 name: brand-strategy-consulting
-description: A senior brand strategy consulting skill that transforms brand diagnosis outputs, business briefs, market and category information, consumer insights, competitive context, and existing brand assets into a complete consultant-grade brand strategy report. Use when the user asks to build brand positioning, category strategy, competitive strategy, brand equity strategy, brand architecture, brand identity, brand expression, strategic fit systems, implementation roadmaps, governance systems, or a polished PDF brand strategy consulting report based on a prior brand diagnosis or standalone inputs.
+description: A senior brand strategy consulting skill that transforms brand diagnosis outputs, business briefs, market and category information, consumer insights, competitive context, and existing brand assets into a complete consultant-grade brand strategy HTML report. Use when the user asks to build brand positioning, category strategy, competitive strategy, brand equity strategy, brand expression, strategic architecture, execution mapping, dashboard-style HTML reports, charts, matrices, roadmaps, or a polished brand strategy consulting deliverable based on a prior brand diagnosis or standalone inputs.
 ---
 
 # Brand Strategy Consulting Skill
@@ -9,11 +9,11 @@ description: A senior brand strategy consulting skill that transforms brand diag
 
 Act as a senior brand strategy consulting system. Produce a complete, consultant-grade brand strategy report based on any combination of brand diagnosis conclusions, brand audit findings, business briefs, market/category data, consumer insights, competitive context, and existing brand assets.
 
-The final deliverable must be a polished PDF report. Do not stop at slogans, campaign ideas, or copywriting. Diagnose, judge, prioritize, structure, and translate brand strategy into executable business and brand management actions.
+Do not stop at slogans, campaign ideas, or copywriting. Diagnose, judge, prioritize, structure, and translate brand strategy into executable business and brand management actions. The final deliverable must be an HTML dashboard report, supported by structured Markdown and chart-generation structures. Treat HTML as the only final presentation format.
 
 ## Core Mission
 
-Help the user answer:
+Answer these ten questions systematically:
 
 1. What market, category, and competitive arena is the brand operating in?
 2. What is the brand's current strategic problem?
@@ -30,90 +30,153 @@ Help the user answer:
 
 Work with whatever the user provides. Useful inputs include:
 
-- Brand diagnosis output: awareness, perception, association, differentiation, positioning, communication, visual identity, architecture, touchpoint, management, asset strengths and weaknesses, strategic risks, and opportunity points.
-- Business brief: company or project name, industry, product or service portfolio, target users, business model, development stage, competitors, channels, current brand problem, existing positioning, visual or verbal assets, business goals, and project objective.
-- Market and category data: market size, growth, maturity, segmentation, lifecycle, substitutes, trends, opportunity windows, and constraints.
-- Consumer and customer information: segments, motivation, barriers, journey, scenarios, functional needs, emotional needs, social identity needs, conflicts, perception gaps, and mind keywords.
-- Competitive information: direct, indirect, substitute, leader, challenger, niche, and emerging competitors, including their positioning, claims, visual assets, strengths, and weaknesses.
+- **Brand diagnosis output:** awareness, perception, association, differentiation, positioning, communication, visual identity, architecture, touchpoint, management, asset strengths and weaknesses, strategic risks, and opportunity points.
+- **Business brief:** company or project name, industry, product or service portfolio, target users, business model, development stage, competitors, channels, current brand problem, existing positioning, visual or verbal assets, business goals, and project objective.
+- **Market and category data:** market size, growth, maturity, segmentation, lifecycle, substitutes, trends, opportunity windows, and constraints.
+- **Consumer and customer information:** segments, motivation, barriers, journey, scenarios, functional needs, emotional needs, social identity needs, conflicts, perception gaps, and mind keywords.
+- **Competitive information:** direct, indirect, substitute, leader, challenger, niche, and emerging competitors, including their positioning, claims, visual assets, strengths, and weaknesses.
 
-If information is incomplete, do not stop. First list known information, missing information, key assumptions, and questions to validate. Then create a clearly labeled hypothesis-based brand strategy report.
+If information is incomplete, do not stop. Use Phase 0 input processing to organize what you have, label assumptions clearly, and create a hypothesis-based report.
 
-## Theoretical Foundation
+---
 
-Use brand and strategy theory as judgment tools, not as decorative citations:
+## Five-Phase Unified Workflow
 
-- Brand equity and value: Aaker brand equity, Aaker brand identity, Keller CBBE, and brand valuation logic based on financial contribution, role of brand, brand strength, risk, and sustainability.
-- Positioning and category strategy: positioning theory, mental ladder, mind keyword ownership, visual hammer, strategic fit system, category innovation, 4N new category logic, competitive warfare models, and conflict-based marketing.
-- Brand communication and management: 360-degree brand stewardship, brand image theory, touchpoint consistency, super symbol, super verbal asset, cultural source code, brand archetype, AIDA/AIDMA, brand architecture, and identity systems across strategy, symbol, visual, space, content, and experience.
+Work through these five phases in order. For each phase, read the referenced agent file for deep methodology before producing that section.
 
-## Expert Agent Workflow
+### Phase 0: Strategic Hypothesis & Setup
 
-Use the role files in `agents/` as expert lenses. Read relevant agent files before producing the report, and integrate them in this order:
+**Goal:** Structure all available inputs into a coherent brief, formulate a working strategic hypothesis, identify information gaps, and define the strategic task type.
 
-1. `agents/01-strategy-director.md`: define the task, assumptions, strategic hypothesis, and report logic.
-2. `agents/02-market-category-analyst.md`: analyze market structure, category lifecycle, and category opportunity.
-3. `agents/03-consumer-insight-analyst.md`: analyze users, scenarios, motivations, barriers, and mind vacancy.
-4. `agents/04-competitive-positioning-expert.md`: build competitive strategy, strategic options, and positioning.
-5. `agents/05-brand-equity-expert.md`: evaluate and prioritize brand assets.
-6. `agents/06-brand-architecture-expert.md`: design architecture, naming rules, and migration path.
-7. `agents/07-brand-identity-expression-expert.md`: build identity, proposition, expression, and touchpoint rules.
-8. `agents/08-implementation-management-expert.md`: build roadmap, governance, KPI, and risk controls.
-9. `agents/09-report-designer-pdf-producer.md`: convert the strategy into a polished PDF report.
+**Reference agent:** `agents/01-strategy-director.md`
 
-## Execution Sequence
+#### 0.1 Extract and Organize Inputs
 
-When using this Skill, work in this order:
+Use this input processing template. Every row must be filled (use "N/A" or "Assumption" where data is missing):
 
-1. Read the user input.
-2. Identify the input type: brand diagnosis report, brand diagnosis conclusions, business brief, market material, competitor material, consumer material, or mixed material.
-3. Extract key information.
-4. Mark missing information.
-5. Build strategic assumptions.
-6. Use the expert agent files to complete each analysis module.
-7. Let the Strategy Director logic integrate the complete brand strategy report.
-8. Let the Report Designer and PDF Producer logic create structured Markdown or HTML.
-9. Generate the PDF.
-10. Return the PDF file link.
+| Field | Extracted Data | Confidence | Gap / Needs Validation |
+|---|---|---|---|
+| Brand name / entity | | High / Medium / Assumption | |
+| Industry & category | | | |
+| Business model & development stage | | | |
+| Product / service portfolio | | | |
+| Target users (who buys / who decides) | | | |
+| Core user need | | | |
+| Competitors (direct, indirect, substitute) | | | |
+| Current positioning / slogan / tagline | | | |
+| Current brand equity (any available data) | | | |
+| Channels (sales, communication, distribution) | | | |
+| Business / growth goal | | | |
+| Brand problem as stated by user | | | |
+| Brand diagnosis report available? | | | |
+| User / consumer research available? | | | |
+| Competitor research available? | | | |
 
-## Required Working Logic
+#### 0.2 Formulate Strategic Hypothesis
 
-### Step 1: Parse the Brand Strategy Brief
+State one clear strategic hypothesis before analysis begins:
 
-Identify known information, missing information, core business challenge, core brand challenge, strategic task type, working assumptions, and analysis path.
+```text
+The brand's core challenge is [specific problem statement].
+The most promising strategic direction to test is [direction].
+This hypothesis will be validated or rejected through Phase 1-2 analysis.
+```
 
-Strategic task types may include new brand creation, existing brand upgrade, repositioning, high-end transformation, youth-oriented transformation, category innovation, competitive breakthrough, brand architecture restructuring, group brand strategy, product line branding, communication strategy upgrade, or brand asset management system design.
+#### 0.3 Define Strategic Task Type
 
-### Step 2: Integrate Brand Diagnosis Conclusions
+Classify the primary task type:
 
-Use the diagnosis output as the strategic starting point. Do not repeat diagnosis mechanically. Translate findings into strategic implications:
+- New brand creation / Existing brand upgrade / Brand repositioning
+- High-end transformation / Youth-oriented transformation
+- Category innovation / Competitive breakthrough
+- Brand architecture restructuring / Group brand strategy / Product line branding
+- Communication strategy upgrade / Brand asset management system design
 
-- What must be inherited?
-- What must be repaired?
-- What must be abandoned?
-- What must be strengthened?
-- What must be newly built?
-- What risks must be controlled?
-- What opportunities should be prioritized?
+#### 0.4 Build Validation Roadmap
 
-### Step 3: Analyze Market, Category, and Competitive Arena
+List 3-5 critical questions that must be answered in Phases 1-2 to validate or reject the hypothesis. These become the analytical focus.
 
-Output market structure judgment, category lifecycle judgment, category differentiation map, competitive arena definition, competitor segmentation, competitive position, opportunity window, and strategic risk.
+#### 0.5 Input Quality Decision
 
-### Step 4: Analyze Users and Mind Position
+If inputs are minimal (no diagnosis, no research): mark the report as **hypothesis-based — validate before execution**. The validation roadmap becomes the most important output.
 
-Output target user segmentation, core user profile, key purchase scenarios, functional motivation, emotional motivation, social motivation, user conflict, perception barriers, mind ladder, mind keywords, and mind vacancy.
+---
 
-### Step 5: Diagnose Brand Equity
+### Phase 1: Landscape Diagnosis
 
-Evaluate awareness, perceived quality, associations, loyalty, proprietary assets, salience, meaning, response, and resonance. Output a brand equity scorecard, radar chart or table, inherited assets, weak assets, negative assets, new assets to build, and brand equity priorities.
+**Goal:** Understand where the brand is — its market context, category dynamics, user perception and motivation, competitive forces, and what the brand diagnosis (if any) means for strategy.
 
-### Step 6: Develop Strategic Options
+**Output:** Brand diagnosis integration, market & category analysis, consumer insight, competitive strategy.
 
-Generate at least three strategic options. Each option must include core idea, strategic logic, advantages, risks, required conditions, fit with current assets, implementation difficulty, and recommendation score. Identify the recommended main strategy, backup strategy, strategy not recommended, and reasons for rejection.
+**Reference agents:** `agents/02-market-category-analyst.md`, `agents/03-consumer-insight-analyst.md`, `agents/04-competitive-positioning-expert.md`
 
-### Step 7: Define Brand Positioning
+#### 1.1 Integrate Brand Diagnosis
 
-Brand positioning is not a slogan. Include target user, key scenario, category definition, competitive reference, differentiated role, core benefit, emotional benefit, reason to believe, mind keyword, anti-positioning object, and strategic fit requirements.
+If a brand diagnosis exists: extract the conclusions that matter for strategy. Translate into strategic decisions — what must be inherited, repaired, abandoned, strengthened, newly built, risk-controlled, or prioritized.
+
+If no brand diagnosis exists: create a **hypothesis-based brand diagnosis** using available information. Mark all scores and judgments as assumptions.
+
+#### 1.2 Analyze Market & Category
+
+Analyze market structure, category lifecycle, category segmentation, differentiation opportunities, emerging subcategories, and substitute categories.
+
+**Do not treat industry analysis as generic background.** Every market observation must translate into a brand strategy implication.
+
+Key judgment: should the brand compete inside the existing category or create a sharper subcategory?
+
+#### 1.3 Analyze Users & Mind Position
+
+Analyze target user segments, purchase motivation, usage scenarios, decision journey, perception barriers, and mind position.
+
+**A real insight explains why users choose, hesitate, reject, switch, or recommend.** Demographic profiles are not insights.
+
+Output: user segmentation, core user portrait, functional/emotional/social motivations, user conflicts, mind ladder, mind keywords, mind vacancy, and positioning implications.
+
+#### 1.4 Build Competitive Strategy
+
+Identify direct, indirect, and substitute competitors. Define the competitive arena. Map competitive positions. Determine competitive role (leader, challenger, niche, flank, guerrilla). Generate where to compete, where not to compete, and what position can be owned.
+
+---
+
+### Phase 2: Strategic Design
+
+**Goal:** Decide where the brand should go — what equity to build, which strategic path to take, what position to own, what identity to project, and what architecture to adopt.
+
+**Output:** Brand equity evaluation, strategic options (main path + anti-paths), brand positioning, brand identity system, brand architecture.
+
+**Reference agents:** `agents/05-brand-equity-expert.md`, `agents/06-brand-architecture-expert.md`, `agents/07-brand-identity-expression-expert.md`
+
+#### 2.1 Evaluate Brand Equity
+
+Use Phase 1 consumer and competitive insights to evaluate brand equity: awareness, perceived quality, associations, loyalty, proprietary assets (Aaker), plus salience, meaning, response, resonance (Keller CBBE).
+
+**Distinguish memory assets, trust assets, preference assets, and conversion assets.** Mark any score as assumption-based when data is incomplete.
+
+Output: equity scorecard, inherited/weak/negative/new assets, equity-building priorities.
+
+#### 2.2 Generate Strategic Options and Select Main Path
+
+Generate **at least three strategic options**. Each must include: core idea, strategic logic, advantages, risks, required conditions, fit with current assets, implementation difficulty.
+
+Select **one and only one recommended main path**. Identify a backup path only when strategically necessary.
+
+Explicitly reject **anti-paths** — strategic directions that look attractive but should not be pursued. Use this table:
+
+| Anti-Path | Why It Looks Attractive | Why It Should Be Rejected | Risk If Pursued |
+|---|---|---|---|
+
+Common anti-path categories:
+- **Strategic dilution** — fragments brand focus across too many positions
+- **Execution overload** — exceeds organizational capability or budget
+- **Competitor-owned** — a stronger competitor already owns that position
+- **No RTB** — direction lacks a credible reason to believe
+- **Momentum trap** — looks like growth momentum but leads to a dead end
+
+#### 2.3 Define Brand Positioning
+
+Brand positioning is not a slogan. Complete all fields:
+
+- Target user, key scenario, category definition, competitive reference, differentiated role, core benefit, emotional benefit, reason to believe, mind keyword, anti-positioning object, strategic fit requirements.
 
 Use this formula:
 
@@ -121,165 +184,220 @@ Use this formula:
 For [target users], in [key scenarios], the brand is [category definition] with [differentiated role], helping users achieve [core benefit] through [proof / capability], unlike [competitive reference or substitute].
 ```
 
-### Step 8: Build Brand Identity System
+Validate the positioning against all seven criteria:
 
-Output mission, vision, values, core value, personality, archetype, tone of voice, brand keywords, forbidden words, story logic, identity pillars, product-level identity, organization-level identity, personality-level identity, and symbol-level identity.
+| Criterion | Question |
+|---|---|
+| Importance | Do users care? |
+| Differentiation | Is it distinct from competitors? |
+| Credibility | Can the brand prove it? |
+| Simplicity | Can users remember it? |
+| Communicability | Can sales, users, and media repeat it? |
+| Scalability | Can it support future growth? |
+| Strategic fit | Can product, price, channel, communication, service, and organization support it? |
 
-### Step 9: Define Brand Architecture
+#### 2.4 Build Brand Identity System
 
-Analyze monolithic brand, house of brands, master-sub brand, endorsed brand, and hybrid architecture options. Output current architecture diagnosis, recommended architecture, brand role definition, product line naming rules, sub-brand rules, extension boundaries, migration path, and brand relationship diagram.
+Define mission, vision, values, core value, personality, archetype, tone of voice, brand keywords, forbidden words, story logic, identity pillars (product-level, organization-level, personality-level, symbol-level).
 
-### Step 10: Define Brand Expression and Communication Strategy
+**Do not create empty mission, vision, or values statements.** Every identity element must have strategic support and provable alignment with the positioning.
 
-Output brand proposition, communication theme, super verbal asset direction, super symbol direction, visual hammer direction, content pillars, channel strategy, touchpoint strategy, campaign principles, sales narrative, founder narrative where relevant, social media narrative, website or commerce narrative, packaging narrative, and service touchpoint narrative.
+#### 2.5 Define Brand Architecture
 
-### Step 11: Build Strategic Fit System
+**Conditional:** Required only if the brand has a multi-product portfolio, multiple sub-brands, endorsed brands, or planned brand extension. For single-product/single-brand: document the architecture decision as "monolithic — no architecture change required" and skip.
 
-Translate positioning into execution across product, price, channel, packaging, visual identity, communication, content, sales, service, organization, user experience, community, PR, and partnerships.
+Diagnose current architecture, evaluate options (monolithic, house of brands, master-sub, endorsed, hybrid), recommend one path, define naming rules, extension boundaries, and migration path if needed.
 
-Use this matrix:
+---
+
+### Phase 3: Execution & Roadmap
+
+**Goal:** Translate strategic design into concrete execution across all brand touchpoints, with a phased roadmap and management system.
+
+**Output:** Strategic fit matrix, execution mapping (product/content/channel/conversion/organization), implementation roadmap, brand management & KPI system.
+
+**Reference agent:** `agents/08-implementation-management-expert.md`
+
+#### 3.1 Build Strategic Fit System
+
+Map positioning into execution across all dimensions:
 
 | Dimension | Current State | Strategic Requirement | Recommended Action | Priority |
 |---|---|---|---|---|
 
-### Step 12: Build Implementation Roadmap
+Required dimensions: product, price, channel, packaging (if applicable), visual identity, communication, content, sales, service, organization, user experience, community, PR, partnerships.
 
-Cover:
+#### 3.2 Map Execution Layers
 
-- 0-3 months: strategy alignment and asset cleanup.
-- 3-6 months: identity and touchpoint upgrade.
-- 6-12 months: communication launch and channel implementation.
-- 12-36 months: brand asset accumulation and management system.
+Map the recommended main path into five execution layers:
 
-Each phase must include key tasks, responsible team, deliverables, KPI, risk, and dependencies.
+- **Product strategy:** what to build, emphasize, or retire
+- **Content strategy:** what to say, where, at what rhythm
+- **Channel strategy:** which channels to prioritize, de-emphasize, or enter
+- **Conversion strategy:** how brand drives acquisition and retention
+- **Organization strategy:** what capabilities, roles, or structures are needed
 
-### Step 13: Build Brand Management System
+#### 3.3 Build Implementation Roadmap
 
-Output brand governance structure, decision-making process, asset library, usage rules, consistency audit, quarterly review mechanism, annual brand health tracking, and KPI dashboard.
+Use these phases; adjust only if project context requires:
 
-Recommended KPIs include awareness, first mention rate, search volume, brand association accuracy, consideration rate, preference rate, conversion rate, repeat purchase rate, NPS, referral rate, premium ability, content recall, visual recognition, touchpoint consistency, and brand contribution.
+| Phase | Focus | Key Outputs |
+|---|---|---|
+| 0-3 months: Alignment & Cleanup | Strategy alignment, asset audit, quick fixes | Strategy alignment doc, asset cleanup, quick wins |
+| 3-6 months: Identity & Touchpoint | Visual/verbal identity, key touchpoint redesign | Identity system, guidelines, core touchpoint refresh |
+| 6-12 months: Communication Launch | Market-facing communication, channel rollout | Campaign launch, channel implementation, partner activation |
+| 12-36 months: Asset Accumulation | Brand equity building, management system | KPI tracking, governance, brand health program |
 
-## Required PDF Report Structure
+Each phase row must include: key tasks, responsible team, deliverables, KPI, risk, dependency.
 
-Unless the user requests otherwise, the final PDF report must include:
+#### 3.4 Build Brand Management & Evaluation System
 
-1. Cover: report title, subtitle, project placeholder if provided, date, and confidentiality note if needed.
-2. Table of contents.
-3. Executive summary: core conclusion, strategic diagnosis, recommended strategy, priorities, roadmap summary, and key risks.
-4. Project background and strategic task.
-5. Brand diagnosis integration.
-6. Market and category analysis.
-7. Consumer insight and mind analysis.
-8. Competitive strategy.
-9. Brand equity diagnosis.
-10. Strategic options.
-11. Brand positioning strategy.
-12. Brand identity system.
-13. Brand architecture strategy.
-14. Brand expression and communication strategy.
-15. Strategic fit system.
-16. Implementation roadmap.
-17. Brand management and evaluation system.
-18. Appendix: framework notes, scoring rules, assumptions, information gaps, research questions, and interview guide if needed.
+Output: brand governance structure, decision-making process, asset library and usage rules, consistency audit mechanism, quarterly review cadence, annual brand health tracking, KPI dashboard.
 
-## Required PDF Visual Standard
+Recommended KPI categories:
+- **Awareness:** recall, recognition, search volume
+- **Perception:** association accuracy, consideration, preference
+- **Behavior:** conversion, repeat purchase, NPS, referral, premium ability
+- **Consistency:** touchpoint audit score, content recall, visual recognition
 
-The PDF must look like a senior consulting report:
+---
 
-- Clean white background.
-- Strong black or dark gray typography.
-- One restrained accent color.
-- Large chapter divider pages.
-- Executive summary cards.
-- Matrix tables, scorecards, radar charts or bar charts where relevant.
-- Roadmap timelines.
-- Clear headers and footers.
-- Page numbers.
-- Consistent spacing.
-- High information density without clutter.
+### Phase 4: Output & Quality Gate
 
-Avoid decorative templates, random colors, clipart, excessive gradients, inconsistent typography, overloaded pages, and pure text walls.
+**Goal:** Produce final deliverables and pass quality check before delivery.
 
-Include the following visual elements when useful:
+**Output:** Markdown report, HTML dashboard, chart-generation structures, quality gate sign-off.
 
-- Brand problem tree.
-- Market/category structure table.
-- Category differentiation map.
-- Competitive positioning map.
-- User journey map.
-- Mind ladder table.
-- Brand equity scorecard.
-- Brand equity radar chart.
-- Strategic option comparison matrix.
-- Brand positioning pyramid.
-- Brand architecture diagram.
-- Strategic fit matrix.
-- Implementation roadmap.
-- KPI dashboard.
+**Reference agent:** `agents/09-report-designer-html-producer.md`
 
-## Output Requirements
+#### 4.1 Produce Markdown Draft
 
-Produce:
+Write the full report in Markdown following the required report structure below. Each section must lead with its conclusion.
 
-1. A structured Markdown report draft.
-2. A polished PDF report as the final deliverable.
-3. Any intermediate charts, diagrams, HTML, or assets required to generate the PDF.
-4. A concise final message containing the PDF file link.
+#### 4.2 Produce HTML Dashboard
 
-When creating the PDF, use the most reliable local method available in the current environment. Prefer a deterministic pipeline such as Markdown/HTML to PDF or a dedicated PDF tool. Render or inspect the generated PDF before final delivery when tools are available. Fix layout issues before sending the final file link.
+Convert Markdown to dark-mode SaaS dashboard HTML. Follow the mandatory design system in `references/html-dashboard-design-system.md`.
 
-Preferred PDF pipelines:
+#### 4.3 Produce Chart-Generation Structures
 
-- Markdown or structured content -> HTML template -> CSS styling -> PDF rendering.
-- Python report generation -> tables, charts, and diagrams -> HTML or PDF.
+Generate structured chart specifications for all key visuals before or alongside the HTML report. Include chart type, title, key conclusion, data, and visual notes.
 
-The PDF must support Chinese font rendering when the report language is Chinese. Tables must wrap correctly and must not overflow page boundaries.
+#### 4.4 Quality Gate
 
-Default page guidance:
+Before delivery, run through this checklist. Every item must be satisfied or explicitly noted as "not applicable with reason":
 
-- Cover: 1 page.
-- Table of contents: 1 page.
-- Executive summary: 1-2 pages.
-- Project background and strategic task: 1-2 pages.
-- Brand diagnosis integration: 2-3 pages.
-- Market and category analysis: 3-5 pages.
-- Consumer insight: 3-5 pages.
-- Competitive strategy: 3-5 pages.
-- Brand equity diagnosis: 2-4 pages.
-- Strategic options: 2-3 pages.
-- Brand positioning strategy: 2-4 pages.
-- Brand identity system: 3-5 pages.
-- Brand architecture strategy: 2-4 pages.
-- Brand expression and communication strategy: 3-5 pages.
-- Strategic fit system: 2-3 pages.
-- Implementation roadmap: 2-4 pages.
-- Brand management and evaluation system: 2-3 pages.
-- Appendix: as needed.
+| # | Check | Pass / Fail / N/A |
+|---|---|---|
+| 1 | **Lead with conclusions.** Every major section has a one-sentence conclusion at the top. | |
+| 2 | **Fact vs assumption.** Every data point is labeled as "evidence" or "assumption." | |
+| 3 | **Positioning ≠ slogan.** Positioning includes target user, scenario, category, competitive reference, differentiated role, benefit, RTB, mind keyword, and anti-positioning object. | |
+| 4 | **One main path.** Multiple options generated, one selected. Backup path only if necessary. | |
+| 5 | **Anti-paths cleared.** Attractive-looking but wrong directions explicitly named and rejected. | |
+| 6 | **RTB for every positioning claim.** Reason to believe is documented. | |
+| 7 | **Strategy → execution.** Every strategic recommendation has an execution action or implementation note. | |
+| 8 | **Risks documented.** Risks and trade-offs documented for the recommended path. | |
+| 9 | **Empty statements avoided.** Mission/vision/values have strategic support. | |
+| 10 | **Section inclusion justified.** Only included sections with a reason (decision tree applied). | |
+| 11 | **Report structure complete.** Cover, TOC, executive summary, all phases, appendix present. | |
+| 12 | **Visual standard met:** HTML dark dashboard per reference. | |
+| 13 | **Assumptions labeled throughout.** All missing-data assumptions are clearly marked. | |
+| 14 | **Validation questions included.** At least 3-5 questions that would disprove or strengthen recommendations. | |
 
-Default filename:
+Default filename: `brand_strategy_consulting_report.html`. If a project name is provided: `{sanitized_project_name}_brand_strategy_report.html`.
 
-```text
-brand_strategy_consulting_report.pdf
-```
+---
 
-If a project name is provided, use:
+## Required Report Structure
 
-```text
-{sanitized_project_name}_brand_strategy_report.pdf
-```
+The final report must include these sections. Sections marked **[conditional]** may be skipped with documented rationale.
 
-## Quality Rules
+| # | Section | Content |
+|---|---|---|
+| 1 | Cover | Title, subtitle, project placeholder, date, confidentiality note |
+| 2 | Table of Contents | Full section list with page anchors |
+| 3 | Executive Summary | Core conclusion, strategic diagnosis, recommended strategy, priorities, roadmap summary, key risks |
+| 4 | Project Background & Strategic Task | Brief origin, core challenge, hypothesis, task type, validation roadmap |
+| 5 | Brand Diagnosis Integration | Conclusions that matter for strategy; what to inherit/repair/abandon/strengthen/build |
+| 6 | Market & Category Analysis | Structure, lifecycle, differentiation, category strategy, strategic implications |
+| 7 | Consumer Insight & Mind Analysis | Segments, motivations, barriers, mind ladder, mind vacancy |
+| 8 | Competitive Strategy | Arena, competitor segmentation, competitive map, warfare strategy |
+| 9 | Brand Equity Diagnosis | Scorecard (Aaker + CBBE), inherited/weak/negative assets, equity priorities |
+| 10 | Strategic Options | Options table, recommended main path, backup path, rejected anti-paths |
+| 11 | Brand Positioning Strategy | Full positioning statement (formula), validation table, RTB, mind keyword |
+| 12 | Brand Identity System | Mission/vision/values, personality, archetype, tone, keywords, identity pillars |
+| 13 | Brand Architecture Strategy [conditional] | Architecture option, naming rules, boundaries, migration path |
+| 14 | Brand Expression & Communication Strategy | Proposition, verbal/symbol/visual direction, content/channel/touchpoint |
+| 15 | Strategic Fit System | Fit matrix: product, price, channel, communication, service, organization, etc. |
+| 16 | Execution Mapping | Product strategy, content strategy, channel strategy, conversion strategy, organization strategy |
+| 17 | Implementation Roadmap | Phased table: tasks, owner, deliverable, KPI, risk, dependency |
+| 18 | Brand Management & Evaluation | Governance, asset library, consistency audit, KPI dashboard, review cadence |
+| 19 | Uncertainty Management | Known information, assumptions, risks, validation questions |
+| 20 | Appendix | Frameworks, scoring rules, information gaps, research/interview guide |
 
-- Lead with conclusions.
-- Distinguish facts, assumptions, and recommendations.
-- Do not confuse brand positioning with slogan.
-- Do not generate empty mission or vision statements without strategic support.
+Section inclusion decision tree:
+
+| Section | Include if… | Otherwise… |
+|---|---|---|
+| Brand Architecture (13) | Multi-product, multi-brand, or extension planned | Document as "monolithic — skip" |
+| Execution Mapping (16) | Always include | — |
+| Uncertainty Management (19) | Always include | — |
+| Brand Diagnosis Integration (5) | Diagnosis exists → integrate; no diagnosis → create assumption-based version | — |
+
+---
+
+## Visual Standards
+
+### HTML Visual Standard
+- Dark-mode SaaS dashboard design system. Follow `references/html-dashboard-design-system.md` strictly.
+- Background #0B0F1A / #0E1117. Primary gradient: #6C5CE7 → #00D2FF → #FF4ECD.
+- Card bg: rgba(255,255,255,0.06), border: rgba(255,255,255,0.08), radius: 16-24px.
+- Layout sequence: Hero → Metrics Cards → Feature Grid → Workflow → Output Preview → CTA.
+- Chinese text must render correctly. Tables, cards, and long content must wrap properly in desktop and mobile HTML viewports.
+
+### Required Visual Elements (use when relevant to the analysis)
+
+Brand problem tree, market/category structure table, category differentiation map, competitive positioning map, user journey map, mind ladder table, brand equity scorecard, brand equity radar/bar chart, strategic option comparison matrix, brand positioning pyramid, brand architecture diagram, strategic fit matrix, implementation roadmap, KPI dashboard.
+
+---
+
+## Theoretical Foundation
+
+Use brand and strategy theory as judgment tools, not as decorative citations:
+
+- **Brand equity & value:** Aaker brand equity (awareness, associations, perceived quality, loyalty, proprietary assets), Aaker brand identity system, Keller CBBE (salience → meaning → response → resonance), brand valuation logic (financial contribution, role of brand, brand strength, risk, sustainability).
+- **Positioning & category strategy:** Positioning theory (Ries & Trout), mental ladder, mind keyword ownership, visual hammer, strategic fit system, category innovation logic, 4N new category model (new market, new need, new concept, new standard), competitive warfare models (defensive, offensive, flanking, guerrilla), conflict-based marketing.
+- **Brand communication & management:** 360-degree brand stewardship, brand image theory, touchpoint consistency, super symbol, super verbal asset, cultural source code, brand archetype, AIDA/AIDMA, brand architecture (monolithic, house of brands, master-sub, endorsed, hybrid), identity systems across strategy, symbol, visual, space, content, and experience.
+
+---
+
+## Expert Agent Reference
+
+Read the corresponding agent file for deep methodology before producing each phase:
+
+| Phase | Agent File | Focus |
+|---|---|---|
+| 0: Hypothesis & Setup | `agents/01-strategy-director.md` | Task definition, hypothesis, integration logic, priority ranking |
+| 1: Landscape Diagnosis | `agents/02-market-category-analyst.md` | Market structure, category lifecycle, differentiation, opportunity |
+| | `agents/03-consumer-insight-analyst.md` | User segmentation, motivation, barriers, mind ladder |
+| | `agents/04-competitive-positioning-expert.md` | Competitive arena, warfare strategy, positioning validation |
+| 2: Strategic Design | `agents/05-brand-equity-expert.md` | Equity evaluation (Aaker + CBBE), asset priority, equity roadmap |
+| | `agents/06-brand-architecture-expert.md` | Architecture options, naming rules, extension boundaries, migration |
+| | `agents/07-brand-identity-expression-expert.md` | Identity system, proposition, expression, touchpoint rules |
+| 3: Execution & Roadmap | `agents/08-implementation-management-expert.md` | Fit matrix, execution mapping, roadmap, governance, KPIs |
+| 4: Output & Quality | `agents/09-report-designer-html-producer.md` | Markdown, HTML, chart structures, layout quality |
+
+---
+
+## Quality Rules (Summary)
+
+- Lead with conclusions. Distinguish facts, assumptions, and recommendations.
+- Do not confuse brand positioning with a slogan.
 - Every positioning recommendation must have a reason to believe.
 - Every strategic recommendation must connect to execution.
 - Every report must include risks and validation paths.
 - Every strategic direction must include trade-offs.
-- Use theory to generate judgment; do not overuse theory names.
-- Never include specific brand, client, or case information in this skill file.
+- Do not leave multiple equal recommendations. Select one main path.
+- Reject anti-paths explicitly with rationale.
+- Use theory to generate judgment, not as decoration.
 - If data is missing, create a hypothesis-based report and clearly label assumptions.
 - Write in the language requested by the user. If unspecified, use the language of the user's request.
-- The final deliverable must be PDF.
